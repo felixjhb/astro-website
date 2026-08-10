@@ -2,6 +2,7 @@
 title: 'A Metatheoretic Analysis of Subtype Universes'
 workType: 'paper'
 pubDate: 2023-07-28
+lastUpdated: 2026-08-10
 in: 'Leibniz International Proceedings in Informatics'
 for: 'Post-proceedings of TYPES 2022'
 author: ['Felix Bradley', 'Zhaohui Luo']
@@ -19,4 +20,4 @@ tags: ['type theory', 'coercive subtyping', 'subtype universes']
 
 **Lemma 5** -- The list item '$\exists s$ such that $\Gamma \vdash A \stackrel{.}{=} {\sigma_{1}}(s)$' should be ommitted from this list. It's relatively simple to construct a set $\mathcal{C}$ such that there exists distinct $s, s'$ where $\Gamma \vdash {\sigma_{1}}(s) \stackrel{.}{=} {\sigma_{1}}(s')$. This does not affect any other proof content.
 
-**Theorem 8, Corollary 9** -- 
+**Theorem 8, Corollary 9** -- Due to the use of coercive subtyping introducing a two-step reduction process, these are both incomplete statements and proofs. Any well-typed term with no holes will reduce to something of equal or lesser type level, but due to the presence of $\sigma_1, \sigma_2$ allowing for some amount of computation over types, it's possible that a coercion may be inserted which is of a greater type level than the original object. Thankfully, the rest of the results do not depend on either of these statements, and so one could prove (after establishing the embedding) that for every type $M$ with normal form $N$, one has ${\mathcal{L}_{\Gamma}}(N) \leq {\mathcal{L}_{\Gamma}}(M)$.
