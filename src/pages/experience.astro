@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const pageTitle = "Experience";
+---
+
+<BaseLayout pageTitle={pageTitle}>
+<h2>Work and Education</h2>
+<ul>
+    <li>Teaching Fellow @ Royal Holloway, University of London (Feb 2025 - Present)</li>
+    <li>Teaching Assistant @ Royal Holloway, University of London (Jan 2022 - Jan 2025)</li>
+    <li>PhD Computer Science @ Royal Holloway, University of London (Sept 2021 - Present)</li>
+    <li>MMath Mathematics (w/ first class hon.) @ University of Southampton (Sept 2017 - July 2021)</li>
+</ul>
+
+<h2>Teaching</h2>
+<ul>
+    <li>CS0001/CS1999 Foundation Individual Scientific Project (2025-2026)</li>
+    <li>CS1822 Programming Laboratory (2022-2026)</li>
+    <li>CS1840 Internet Services (2025)</li>
+    <li>CS1860 Mathematical Structures (2023)</li>
+    <li>CS2800 Software Engineering (2022, 2024)</li>
+    <li>CS2910 Symbolic Artificial Intelligence (2023-2024)</li>
+    <li>CS3450 Software Verification (2023-2026)</li>
+    <li>CS3510 Functional Programming (2022-2026)</li>
+    <li>CS3821 Final Year Project (2025-2026)</li>
+</ul>
+
+<h2>Miscellaneous</h2>
+<ul>
+    <li>Co-organiser of the <a href='https://papc-rhul.github.io/'>Proofs and Programs Club @ RHUL</a></li>
+    <li>Member of <a href='https://europroofnet.github.io/wg6/'>EuroProofNet Working Group 6 (Type Theory)</a></li>
+    <li>Associate Member of <a href='https://ima.org.uk/'>the Institute of Mathematics and its Applications (IMA)</a></li>
+</ul>
+</BaseLayout>
+
+<style>
+    a {
+        text-decoration: none;
+        color: var(--c-link-text);
+        padding: 0em .5ch;
+        border-radius: .5em;
+        background-color: var(--c-card-background);
+        border: 1px solid var(--c-box-shadow);
+        transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    a:focus, a:hover {
+        color: var(--c-link-hover-text);
+        background-color: var(--c-link-hover-background);
+    }
+</style>

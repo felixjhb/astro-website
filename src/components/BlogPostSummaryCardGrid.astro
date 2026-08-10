@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    posts : CollectionEntry<'blog'>[]
+}
+
+import BlogPostSummaryCard from "@components/BlogPostSummaryCard.astro";
+
+const { posts = [] } = Astro.props;
+
+posts.sort((a : CollectionEntry<'blog'>, b : CollectionEntry<'blog'>) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+
+// <!-- TODO: Turn this into cascading flex columns w/ responsive width per column and responsive number of columns -->
+---
+<div class="blog-cards">
+    {posts.map((post : CollectionEntry<'blog'>) => (<BlogPostSummaryCard post={post} />))}
+</div>
+
+<style>
+    .blog-cards {
+        float:none;
+        display: grid;
+        row-gap: 2vh;
+        column-gap: 1vw;
+    }
+    @media screen and (max-width: 635px) {
+      .blog-cards {
+        grid-template-columns: repeat(1, 1fr);
+      }
+    }
+    @media screen and (min-width: 636px) and (max-width:885px) {
+      .blog-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media screen and (min-width: 886px){
+      .blog-cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+</style>

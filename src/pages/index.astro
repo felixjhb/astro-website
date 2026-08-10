@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BlogPostSummaryCard from '@components/BlogPostSummaryCard.astro';
+import WorkCardList from '@components/WorkCardList.astro';
+
+import { getCollection } from "astro:content";
+import { HolographicCard } from "@components/react/HolographicCard";
+
+const allPosts = await getCollection("blog");
+allPosts.sort((a : CollectionEntry<'blog'>, b : CollectionEntry<'blog'>) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const recentPosts = allPosts.slice(0,2);
+
+
+const allWorks = await getCollection("works");
+const workToInitialDate = (work : CollectionEntry<'works'>) => {
+    if ('start' in work.data.pubDate) { return work.data.pubDate.start; } else { return work.data.pubDate; }
+}
+allWorks.sort((a : CollectionEntry<'works'>, b : CollectionEntry<'works'>) => {return workToInitialDate(b).getTime() - workToInitialDate(a).getTime();});
+const recentPapers = allWorks.filter((work) => work.data.workType == 'paper').slice(0,2);
+const recentTalks = allWorks.filter((work) => work.data.workType == 'talk').slice(0,2);
+
+const pageTitle = "Home"
+---
+
+<BaseLayout pageTitle={pageTitle}>
+    <div class='section'>
+        <div class='section-head'>
+        <h2>Recent Blog Posts</h2>
+        </div>
+        <div class='blog-posts'>
+        {recentPosts.map((post) => (<BlogPostSummaryCard post={post} />))}
+        </div>
+    </div>
+
+    <div class='section'>
+        <div class='section-head'>
+        <h2>Recent Talks</h2>
+        </div>
+        <WorkCardList works={ recentTalks } />
+    </div>
+
+    <div class='section'>
+        <div class='section-head'>
+        <h2>Recent Papers</h2>
+        </div>
+        <WorkCardList works={ recentPapers } />
+    </div>
+</BaseLayout>
+
+<style>
+    .section + .section {
+        margin-top: 3em;
+    }
+    h2 {
+        color: var(--c-subheading-text);
+    }
+    .blog-posts {
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 2vh;
+        column-gap: 1vw;
+        & .blog-card .card-preview img {
+        height: 15em; 
+        }
+    }
+    @media screen and (max-width: 800px) {
+        .blog-posts {
+        grid-template-columns: 1fr;
+        }
+    }
+</style>

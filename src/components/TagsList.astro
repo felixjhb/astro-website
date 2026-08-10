@@ -1,0 +1,39 @@
+---
+interface Props {
+    tags : string[]
+}
+
+const { tags } = Astro.props;
+---
+
+<div class="tags">
+    {tags.map((tag: string) => (
+      <a class="tag" href={`/tags/${tag}`}>#{tag}</a>
+    ))}
+</div>
+
+<style>
+    .tags {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        text-decoration: none;
+    }
+
+    .tag {
+        margin: 0.25em;
+        border: 1px solid #efefef;
+        box-shadow: 0 1px 2px var(--c-box-shadow);
+        border-radius: .5em;
+        padding: .5em 1em;
+        background-color: var(--c-link-background);
+        text-decoration: none;
+        color: var(--c-link-text);
+        transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .tag:hover, .tag:focus {
+        background-color: var(--c-link-hover-background);
+        color: var(--c-link-hover-text);
+    }
+</style>

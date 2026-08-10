@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import myProfile from "@assets/images/pfp.jpg";
+
+const pageTitle = "About";
+---
+
+<BaseLayout pageTitle={pageTitle} openGraph={{description : "Felix Bradley's personal profile -- learn more about their work.", type : 'profile'}}>
+    <Fragment slot='head'>
+        <meta property='profile:first_name' content='Felix' />
+        <meta property='profile:last_name' content='Bradley' />
+    </Fragment>
+    <div class='about-me'>
+        <Image 
+            class="pfp-img" 
+            src={myProfile}
+            widths={[240, 540, 720, myProfile.width]}
+            sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${myProfile.width}px`}
+            alt="A photo of Felix, who has long red hair and glasses."
+        />
+        <p>Hello! I'm Felix Bradley: a British mathematician and computer scientist. I'm a teaching fellow and postgraduate researcher at Royal Holloway, University of London, and I'm currently working on topics including bounded quantification, power types, pure subtype systems, and the use of subtyping in homotopy type theory.</p>
+        <p>I am supervised by <a href='https://www.cs.rhul.ac.uk/home/zhaohui/'>Prof. Zhaohui Luo</a>, and advised by <a href='https://sites.google.com/view/deligkas/home'>Dr. Argyrios Deligkas</a>. You can find more information on my work via my <a href='https://pure.royalholloway.ac.uk/en/persons/felix-bradley'>Pure researcher profile</a>.</p>
+        <p>With my colleagues Dr. Julien Lange, Dr. Reuben Rowe and Dr. Francisco Ferreira, I co-organise the <a href='https://papc-rhul.github.io/'>Proofs and Programs Club</a>, an extra-curricular club teaching students how to use proof assistants, and involving them in software verification research.</p>
+    </div>
+    <hr />
+    <div class='about-site'>
+        <p>This website was built by hand using <a href='https://astro.build/' class='code'>{Astro.generator}</a>.</p>
+        <p>Fonts used include <a href='https://github.com/googlefonts/roboto-flex' class='code'>Roboto Flex</a>, <a href='https://github.com/iaolo/iA-Fonts' class='code'>iA Writer Quattro</a>, and <a href='https://github.com/IBM/plex' class='code'>IBM Plex Sans</a>, which are each under the SIL Open Font license.</p>
+        <p>Icons used include <a href='https://fontawesome.com' class='code'>Font Awesome 7.3</a>.</p>
+    </div>
+</BaseLayout>
+
+<style>
+    hr {
+        color: var(--c-box-shadow);
+    }
+
+    .pfp-img {
+        display: inline-block;
+        float: right;
+        margin: auto 1em;
+        border-radius: 1em;
+        width: 100%;
+        max-width: min(250px, 70%);
+        height: auto;
+        box-shadow: 0 1px 5px var(--c-box-shadow);
+    }
+    @media screen and (max-width: 500px) {
+        .about-me {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .pfp-img {
+            margin: 0 auto;
+        }
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--c-link-text);
+        padding: 0em .5ch;
+        border-radius: .5em;
+        background-color: var(--c-card-background);
+        border: 1px solid var(--c-box-shadow);
+        transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    a:focus, a:hover {
+        color: var(--c-link-hover-text);
+        background-color: var(--c-link-hover-background);
+    }
+</style>

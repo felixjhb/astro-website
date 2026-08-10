@@ -1,0 +1,150 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    work : CollectionEntry<'works'>
+}
+
+import MiniTagsList from "@components/MiniTagsList.astro";
+
+const { work } = Astro.props;
+const errataUrl = `/errata/${work.id}/`;
+
+const pubDateToInitialDate = (pubDate : PubDate) => {
+    if ('start' in pubDate) { return pubDate.start; } else { return pubDate; }
+}
+
+const pubDateToText = (pubDate : PubDate) => {
+    if ('start' in pubDate) { return pubDate.start.toLocaleDateString('en-GB') + ' - ' + pubDate.end.toLocaleDateString('en-GB') } else { return pubDate.toLocaleDateString('en-GB') }
+}
+
+const workDescPrefix = (work : CollectionEntry<'works'>) => {
+    let workType = work.data.workType;
+    let pubTime = pubDateToInitialDate(work.data.pubDate).getTime();
+    let now = Date.now();
+    if (workType == 'talk' && (pubTime < now)) { return 'Presented at'; }
+    else if (workType == 'talk' && (pubTime >= now)) { return 'Presenting at'; }
+    else if (workType == 'paper' && (pubTime < now)) { return 'Published in'; }
+    else if (workType == 'paper' && (pubTime >= now)) { return 'Publishing in'; }
+    else { return 'In'; }
+}
+---
+
+<div class="work">
+    <h4 class="work-title">{work.data.title}</h4>
+    <div class="work-date">{pubDateToText(work.data.pubDate)}</div>
+    <div class="work-authors">
+        {work.data.author.map((author : string) => (<span class="work-author">{author}</span>))}
+    </div>
+    <div class="work-desc"> 
+        {workDescPrefix(work)} <span class="work-for">{work.data.for}</span> in <span class="work-in">{work.data.in}</span> 
+    </div>
+    <div class="work-links">
+        {work.data.links.map((link : {desc: string, url : string}) => (
+            <a class="work-link" href={link.url}>
+                <i class="fa-solid fa-link" />
+                {link.desc}
+            </a>
+        ))}
+        {work.data.errata && 
+            <a class="work-link" href={errataUrl}>
+                <i class="fa-solid fa-file-pen" />
+                errata
+            </a>
+        }
+    </div>
+    <MiniTagsList tags={work.data.tags} />
+</div>
+
+<style>
+    .work {
+        margin-left: 0;
+        border-radius: .5em;
+        padding: 1em;
+        background-color: var(--c-card-background);
+        border: solid 1px var(--c-card-border);
+        box-shadow: 0 1px 2px var(--c-box-shadow);
+        transition: border 0.5s ease;
+    }
+    .work:hover, .work:focus {
+        border: solid 1px var(--c-card-hover-border);
+    }
+    .work + .work {
+        margin-top: 1em;
+    }
+    .work-title {
+        display: inline;
+        font-weight: bold;
+        color: var(--c-subheading-text);
+    }
+    .work-authors {
+        margin-bottom: 0.3em;
+    }
+    .work-author {
+        font-style: italic;
+        font-size: small;
+        color: var(--c-text-faded);
+    }
+    .work-author + .work-author:last-child::before{
+        content: " and ";
+        font-style: normal;
+    }
+    .work-author + .work-author::before {
+        content: ", ";
+    }
+    .work-date {
+        display: inline;
+        float: right;
+    }
+    .work-desc, .work-links {
+        padding-left: 0em;
+        border-left: 0px solid var(--c-box-shadow);
+    }
+    .work-date::before {
+        content: "(";
+    }
+    .work-date::after {
+        content: ")";
+    }
+    .work-links {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        margin-left: -.3em;
+        margin-bottom: .2em;
+        padding-bottom: .2em;
+        border-bottom: 1px solid var(--c-box-shadow);
+        transition: margin 0.4s ease, padding-bottom 0.4s ease;
+    }
+    .work-link {
+        text-decoration: none;
+        color: var(--c-link-text);
+        border-radius: .5em;
+        padding: .25em .5em;
+        margin: 0;
+        transition: background-color 0.4s ease, color 0.4s ease, margin 0.4s ease;
+    }
+    .work-link:hover, .work-link:focus {
+        color: var(--c-link-hover-text);
+        background-color: var(--c-link-hover-background);
+        transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    svg {
+        scale: 1;
+        margin-right: .4ch;
+    }
+
+    @media screen and (max-width: 700px) {
+        .work-date {
+            display: none;
+        }
+        .work-links {
+            padding-bottom: .5em;
+            margin-top: .25em;
+            margin-bottom: .5em;
+        }
+        .work-link {
+            margin-right: .5em;
+        }
+    }
+</style>

@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    work : CollectionEntry<'works'>
+}
+import { getCollection, render } from 'astro:content';
+import ErrataLayout from '@layouts/ErrataLayout.astro';
+
+export async function getStaticPaths() {
+    const works = await getCollection('works');
+    return works.filter((work) => work.data.errata).map(work => ({
+        params: { slug: work.id }, props: { work },
+    }));
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+---
+<ErrataLayout work={work}>
+    <Content />
+</ErrataLayout>

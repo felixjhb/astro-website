@@ -1,0 +1,16 @@
+---
+import { Font } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { OpengraphCard } from '@components/react/OpengraphCard'
+ 
+export const allPosts = await getCollection('blog');
+export const allWorks = await getCollection('works');
+---
+<head>
+    <Font cssVariable="--font-ia-writer-quattro" />
+    <Font cssVariable="--font-ibm-plex-sans" />
+    <Font cssVariable="--font-roboto-flex" />
+</head>
+<body>
+    <OpengraphCard posts={allPosts} works={allWorks} client:only="react" />
+</body>

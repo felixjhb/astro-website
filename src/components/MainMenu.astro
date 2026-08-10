@@ -1,0 +1,24 @@
+---
+---
+<button aria-expanded="false" aria-controls="main-menu" class="menu">
+    <i class="fa-solid fa-bars" />
+</button>
+
+<style>
+    .menu {
+        margin: auto 2em .25em .5em;
+        color: black;
+        border-radius: .5em;
+        scale: 1.5;
+        background-color: var(--c-header-background);
+        border: none;
+        font-weight: bold;
+        padding: .5em;
+        transform: none;
+        transition: transform 0.5s ease;
+    }
+
+    .menu[aria-expanded='true'] {
+        transform: none
+    }
+</style>

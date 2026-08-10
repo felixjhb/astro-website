@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import { getCollection } from "astro:content";
+import BaseLayout from '@layouts/BaseLayout.astro';
+import TagsList from '@components/TagsList.astro';
+
+const allPosts = await getCollection("blog");
+const allWorks = await getCollection("works");
+const uniqueTags = [
+    ...new Set(allPosts.map((post : CollectionEntry<'blog'>) => post.data.tags).flat())
+    .union(new Set(allWorks.map((work : CollectionEntry<'works'>) => work.data.tags).flat()))
+];
+const pageTitle = "Tag Index";
+---
+<BaseLayout pageTitle={pageTitle}>
+    <TagsList tags={uniqueTags} />
+</BaseLayout>

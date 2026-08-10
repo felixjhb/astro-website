@@ -1,0 +1,1 @@
+type PubDate = Date | {start : Date, end : Date};

@@ -1,0 +1,214 @@
+@import 'colors.css';
+
+html {
+    background-color: var(--c-background);
+    font-family: var(--font-ibm-plex-sans);
+    & h3, h4 {
+        font-family: var(--font-ia-writer-quattro);
+        color: var(--c-subheading-text);
+    }
+    & h1, h2 {
+        font-family: var(--font-roboto-flex);
+        color: var(--c-heading-text);
+        font-variation-settings: 'wdth' 150, 'opsz' 50;
+    }
+}
+
+body {
+    margin: 0 auto;
+    min-width: 100%;
+    padding: 1rem 0;
+    line-height: 1.5;
+    min-height: 98.2vh;
+    overflow-y: auto;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1 {
+    margin: .5rem 0;
+    font-size: 2.5rem;
+    transition: font-size 0.5s ease;
+}
+
+@media screen and (max-width: 1000px) {
+    h1 {
+        font-size: 2.3rem;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+h1::after {
+    display: block;
+    content: '';
+    background: linear-gradient(
+        to right, 
+        var(--c-core-highlight), 
+        var(--c-core-highlight) 66%, 
+        transparent 66%,
+        transparent 69%,
+        var(--c-core-highlight) 69%, 
+        var(--c-core-highlight) 77%, 
+        transparent 77%,
+        transparent 80%,
+        var(--c-core-highlight) 80%, 
+        var(--c-core-highlight) 85%, 
+        transparent 85%,
+        transparent 88%,
+        var(--c-core-highlight) 88%, 
+        var(--c-core-highlight) 91%, 
+        transparent 91%,
+        transparent 94%,
+        var(--c-core-highlight) 94%, 
+        var(--c-core-highlight) 96%,
+        transparent 96%,
+        transparent 99%,
+        var(--c-core-highlight) 99%
+    );
+    height: 0.5em;
+    width: 80cqw;
+    max-width: 100%;
+    position: relative;
+    transform: translate(-.2em, -.7em) skewX(-60deg);
+    z-index: -1;
+}
+
+footer {
+    margin-top: 2em;
+}
+
+/* TODO: Move some of the below CSS declarations into Navigation.astro and Header.astro */
+.nav-links {
+    width: 100%;
+    display: none;
+    margin: 0 1em 0 auto;
+    border-radius: .5em;
+    text-align: center;
+    justify-content: center;
+    justify-items: center;
+    & .nav-link + .nav-link {
+        border-top: 1px solid var(--c-box-shadow);
+    }
+}
+
+.nav-links a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size:small;
+    font-weight: normal;
+    text-transform: uppercase;
+    border-radius: 1em;
+    color: var(--c-link-text);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+  
+.nav-links a:hover, .nav-links a:focus {
+    color: var(--c-link-hover-text);
+    background-color: var(--c-link-hover-background);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+  
+@media screen and (min-width: 901px) {
+    .nav-links {
+        display: block;
+        width: max-content;
+        background: none;
+        border-radius: .5em;
+        background-color: inherit;
+    }
+
+    .nav-links a {
+        display: inline-block;
+        padding: 15px 20px;
+    }
+
+    .menu {
+        display: none;
+    }
+
+    #main-menu {
+        display:flex;
+        flex-direction: row;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .nav-links a {
+        min-width: max-content;
+        width: 100%;
+        border-radius: 1em;
+        text-align: right;
+        padding: 1em;
+    }
+
+    #main-menu {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin: 0 1em 0 auto;
+        transition: all 0.5s ease;
+        max-width: 100%;
+        overflow: hidden;
+
+        & .nav-link + .nav-link {
+            transition: border-top 0.5s ease;
+        }
+    }
+
+    #main-menu:has(~ .menu[aria-expanded="false"]) {
+        max-height:0;
+        & .nav-link + .nav-link {
+            border-top: 1px solid transparent;
+        }
+    }
+
+    #main-menu:has(~ .menu[aria-expanded="true"]) {
+        max-height:20em;
+        & .nav-link + .nav-link {
+            border-top: 1px solid var(--c-box-shadow);
+        }
+    }
+    
+    :has(.menu[aria-expanded="temp-true"]) .nav-links {
+        display: unset;
+    }
+}
+
+html.dark {
+    background-color: hsl(224, 10%, 10%);
+    color: #fff;
+}
+  
+.dark .menu {
+    background-color: #fff;
+    color: #000;
+}
+  
+.dark .nav-links a:hover, .dark .nav-links a:focus {
+    color: #0d0950;
+}
+  
+.dark .nav-links a {
+    color: #fff;
+}
+  
+.dark a {
+    color: #ff9776;
+}
+
+.dark footer {
+    background-color: hsl(224, 14%, 16%);
+}
+
+.dark .tag {
+    background-color: hsl(224, 14%, 16%);
+}

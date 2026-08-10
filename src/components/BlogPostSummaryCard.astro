@@ -1,0 +1,154 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    post : CollectionEntry<'blog'>
+}
+
+import { Image } from 'astro:assets';
+
+const { post } = Astro.props;
+const frontmatter = post.data;
+const url = `/posts/${post.id}/`;
+
+import type { ImageMetadata } from 'astro';
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/blog/*.{jpeg,jpg,png,gif,webp}')
+
+var articleImage : Promise<{default : ImageMetadata}>;
+if (!images[frontmatter.image.url]) {
+    articleImage = images['/src/assets/images/blog/default.png']();
+} else {
+    articleImage = images[frontmatter.image.url](); 
+}
+---
+<a class="blog-card" href={url}>
+    <div class="card-preview">
+        <Image 
+            src={articleImage} 
+            alt={frontmatter.image.alt} 
+            height='150' 
+            width='150'
+            fit='constrained'
+        /> 
+        <div class="img-shadow" />
+    </div>
+    <div class="card-content">
+        <h4>{frontmatter.title}</h4>
+        <p>{frontmatter.description}</p>
+        <div class="card-content-meta">
+            <div class="card-pubdate">{frontmatter.pubDate.toLocaleDateString()}</div>
+            <div class="card-author">{frontmatter.author[0]}</div>
+        </div>
+    </div>
+</a>
+
+<style>
+    a {
+        color:black;
+        text-decoration: none;
+    }
+    h4 {
+        color: var(--c-heading-text);
+    }
+    :where([data-astro-image]) {
+        object-fit: var(--fit);
+        object-position: var(--pos);
+        min-width:100%;
+    }
+    :where([data-astro-image='full-width']) {
+        width: 100%;
+    }
+    :where([data-astro-image='constrained']) {
+        max-width: 100%;
+    }
+    .blog-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: .5em;
+        background-color: var(--c-card-background);
+        border: solid 1px var(--c-card-border);
+        box-shadow: 0 1px 2px var(--c-box-shadow);
+        transition: border 0.5s ease;
+        & .card-preview {
+            display:grid;
+            flex-basis: max-content;
+        }
+        & img {
+            min-width:200px;
+            width: 100%;
+            height: 150px;
+            border-radius: .5em;
+            position: relative;
+            bottom: 0em;
+            transition: bottom 0.5s ease, scale 0.5s ease;
+            z-index: 2;
+            grid-column: 1/2;
+            grid-row: 1/2;
+            object-fit: cover;
+        }
+        & .card-content {
+            display: flex;
+            flex-direction: column;
+            margin: .5em 1em 1em 1em;
+            height: 100%;
+            width: inherit;
+            & h4 {
+                margin-top: .2em;
+                margin-bottom: 0;
+                padding-top: .2em;
+            }
+            & p {
+                flex-grow: 1;
+                margin-top: .5em;
+                margin-bottom: 1em;
+                font-size: 0.9em;
+            }
+            & .card-content-meta {
+                display: flex;
+                flex-direction: row;
+                min-width: max-content;
+                border-top: 1px solid var(--c-box-shadow);
+                justify-content: space-between;
+                & .card-pubdate {
+                    font-size: .7em;
+                    margin-left: .25em;
+                    color: var(--c-text-faded);
+                    display:inline;
+                }
+                & .card-author {
+                    font-size: .7em;
+                    margin-right: .25em;
+                    color: var(--c-text-faded);
+                    display:inline;
+                }
+            }
+        }   
+    }
+
+    .blog-card:hover, .blog-card:focus {
+        border: solid 1px var(--c-card-hover-border);
+    }
+    .blog-card:hover img, .blog-card:focus img {
+        bottom: .5em;
+        scale: 1.015;
+    }
+    .blog-card .img-shadow {
+        content: "";
+        border-radius: .5em;
+        z-index: 1;
+        grid-column: 1/2;
+        grid-row: 1/2;
+        position: relative;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.7);
+        opacity: 0;
+        bottom: 0em;
+        -webkit-transition: all 0.5s ease;
+        transition: all 0.5s ease;
+    }
+
+    .blog-card:hover .img-shadow, .blog-card:focus .img-shadow  {
+        bottom: .5em;
+        opacity: 1;
+    }
+
+</style>

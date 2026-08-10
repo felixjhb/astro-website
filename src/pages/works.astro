@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import WorkCardList from '@components/WorkCardList.astro';
+import { getCollection } from "astro:content";
+
+const pageTitle = "Works";
+const allWorks = await getCollection("works");
+
+const workToInitialDate = (work : Work) => {
+    if ('start' in work.data.pubDate) { return work.data.pubDate.start; } else { return work.data.pubDate; }
+}
+
+const sortWorksByInitialDate = (a : Work, b : Work) => {
+    return workToInitialDate(b).getTime() - workToInitialDate(a).getTime();
+}
+
+allWorks.sort(sortWorksByInitialDate);
+
+const allPapers = allWorks.filter((work) => work.data.workType == 'paper');
+const allTalks = allWorks.filter((work) => work.data.workType == 'talk');
+---
+
+<BaseLayout pageTitle={pageTitle}>
+    <div id='papers' class='works'>
+        <div class='section-head'>
+            <h2>Papers</h2>
+            <a href='#talks' class='quick-link'><i class="fa-solid fa-angles-down" />Talks</a>
+        </div>
+        <div class="papers">
+            <WorkCardList works={allPapers} />
+        </div>
+    </div>
+    <div id='talks' class='works'>
+        <div class='section-head'>
+            <h2>Talks</h2>
+            <a href='#papers' class='quick-link'><i class="fa-solid fa-angles-up" />Papers</a>
+        </div>
+        <div class="talks">
+            <WorkCardList works={allTalks} />
+        </div>
+    </div>
+</BaseLayout>
+
+<style>
+    .works + .works {
+        margin-top: 3em;
+    }
+
+    .section-head {
+        display: flex;
+        flex-direction: row;
+        align-content: space-between;
+        margin-top: 0px;
+    }
+
+    .quick-link {
+        margin: auto 1em auto auto;
+        border-radius: .5em;
+        height: fit-content;
+        padding: .25em .5em;
+        background-color: var(--c-card-background);
+        text-decoration: none;
+        color: var(--c-link-text);
+        border: solid 1px var(--c-card-border);
+        box-shadow: 0 1px 2px var(--c-box-shadow);
+        transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .quick-link:hover, .quick-link:focus {
+        background-color: var(--c-link-hover-background);
+        color: var(--c-link-hover-text);
+    }
+
+    .quick-link svg {
+        margin-right: .5ch;
+    }
+</style>

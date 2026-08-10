@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    work : CollectionEntry<'works'>
+}
+
+const toStartDate = (pubDate : PubDate) => {if ('start' in pubDate) { return pubDate.start; } else {return pubDate; }}
+
+import BaseLayout from "@layouts/BaseLayout.astro"
+import TagsList from "@components/TagsList.astro";
+
+const { work } = Astro.props;
+---
+
+<BaseLayout pageTitle=`${work.data.title} // Errata` openGraph={{description : 'Errata for ' + work.data.title, type : 'article'}}>
+    <Fragment slot='head'>
+        <link rel='stylesheet' href='/src/styles/markdown.css' />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.css"
+            integrity="sha384-MlJdn/WNKDGXveldHDdyRP1R4CTHr3FeuDNfhsLPYrq2t0UBkUdK2jyTnXPEK1NQ"
+            crossorigin="anonymous"
+        />
+        <script 
+            defer 
+            src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.js" 
+            integrity="sha384-AtrdNsnxl/75rvBneBVH7DtOvCxSVahR2zWqle1coBKd8DEmLoviqNeJSx64gNAs" 
+            crossorigin="anonymous" 
+        />
+        <script 
+            defer 
+            src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/contrib/auto-render.min.js" 
+            integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" 
+            crossorigin="anonymous"
+            onload="renderMathInElement(document.body);" 
+        />
+
+        
+        <meta property='article:published_time' content={toStartDate(work.data.pubDate).toISOString()} />
+        <meta property='article:section' content='mathematics' />
+        {work.data.lastUpdated && <meta property='article:modified_time' content={work.data.lastUpdated?.toISOString()} />}
+        {work.data.author.map((author : string) => (<meta property='article:author' content={author} />))}
+        {work.data.tags.map((tag : string) => (<meta property='article:tag' content={tag} />))}
+        <meta property='og:image' content={`/images/opengraph/works/${work.id}.png`} />
+        <meta property='og:image:width' content='1200' />
+        <meta property='og:image:height' content='630' />
+        <meta property='og:image:alt' content=`Errata for the paper '${work.data.title}' hosted on Felix Bradley's personal site.` />
+        <meta name="twitter:card" content="summary_large_image">
+    </Fragment>
+
+    <div class='work-data'>
+        <div class='meta'>
+            <span class='authors'>By {work.data.author.map((author : string) => <span class='author'>{author}</span>)}</span>
+            <span class='update-date'>Last updated {work.data.lastUpdated && work.data.lastUpdated.toLocaleDateString()}{!work.data.lastUpdated && 'recently'}</span>
+            <span class='pub-date'>First published {toStartDate(work.data.pubDate).toLocaleDateString()}</span>
+        </div>
+    </div>
+    <hr />
+    <div class='errata-content'>
+        <slot />
+    </div>
+    <hr />
+    <TagsList tags={work.data.tags} />
+</BaseLayout>
+
+<style>
+    .work-data {
+        margin: 0 0 1em;
+        & .meta {
+            margin-top: 0em;
+        }
+    }
+</style>

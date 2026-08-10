@@ -1,0 +1,37 @@
+---
+interface Props {
+    currPage : string
+}
+
+const { currPage } = Astro.props;
+const titleToHref = (pageTitle : string, href : string) => 
+    {if (currPage == pageTitle) { return '#'; } else { return href; }}
+---
+<div id="main-menu" class="nav-links">
+    <div class="nav-link"><a href={titleToHref('Home', '/')}><i class="fa-solid fa-house" />Home</a></div>
+    <div class="nav-link"><a href={titleToHref('About', '/about')}><i class="fa-solid fa-circle-info" />About</a></div>
+    <div class="nav-link"><a href={titleToHref('Works', '/works')}><i class="fa-solid fa-book" />Works</a></div>
+    <div class="nav-link"><a href={titleToHref('Experience', '/experience')}><i class="fa-solid fa-graduation-cap" />Experience</a></div>
+    <div class="nav-link"><a href={titleToHref('Blog', '/blog')}><i class="fa-solid fa-comment-dots" />Blog</a></div>
+    <div class="nav-link"><a href={titleToHref('Tag Index', '/tags')}><i class="fa-solid fa-hashtag" />Tags</a></div>
+</div>
+
+<style>
+    @media screen and (min-width: 901px) {
+        .nav-link + .nav-link::before {
+            content: "";
+            text-align: center;
+            margin: 0 0ch;
+            padding: .5em 0;
+            border-right: 1px solid var(--c-box-shadow);
+        }
+    }
+    svg {
+        scale: 1.2;
+        margin-right: 1ch;
+    }
+    a {
+       font-family: var(--font-ia-writer-quattro);
+       margin: .5ch .5ch;
+    }
+</style>

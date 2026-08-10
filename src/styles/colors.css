@@ -1,0 +1,23 @@
+/* TODO: Choose a color scheme. */
+/* TODO: Expand color palatte for bonus color choices. */
+:root {
+    --c-core: #d2603e;
+    --c-core-highlight: #80CCAA;
+    --c-box-shadow: rgba(0,0,0,.15);
+    --c-background: #f1ebe0;
+    --c-card-background: #f5f2ed; /* prev #faf9f4; */
+    --c-card-border: #efefef;
+    --c-card-hover-border: var(--c-core);
+    --c-header-background: #fdfdf8;
+    --c-footer-background: #fdfdf8;
+    --c-link-background: #f9f6f0;
+    --c-link-hover-background: rgba(247, 241, 229, 0.64);
+    --c-link-text: #545454;
+    --c-link-hover-text: #1d1d1d;
+    --c-heading-text: #032f13;
+    --c-subheading-text: #01200d;
+    --c-text-faded: rgba(0,0,0,.5);
+    --c-code-background: #242e28;
+    --c-code-head-background: #1c1c1c;
+    --c-code-text: #80CCAA;
+}

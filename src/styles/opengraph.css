@@ -1,0 +1,104 @@
+@import '/src/styles/colors.css';
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-container {
+            position: relative;
+            margin: 0;
+            padding: 0;
+            width: 1200px;
+            height: 630px;
+            display: flex;
+            flex-direction: row;
+            background-color: var(--c-background);
+            z-index: -10;
+        }
+
+        .card-text-group {
+            display: inline-block;
+            margin: auto 20px;
+            padding: 20px;
+            width: 80%;
+            height: 80%;
+        }
+
+        .card-image {
+            display: block;
+            width: 1200px;
+            height: 630px;
+            height: auto;
+        }
+
+        .card-overlay-text {
+            font-family: var(--font-roboto-flex), monospace;
+            color: var(--c-heading-text);
+            font-variation-settings: 'wdth' 150, 'opsz' 50;
+            font-size: clamp(4em, 10cqh, 10em);
+            text-wrap: balance;
+            line-height: 1.2;
+            margin: auto 0 auto 20px;
+            padding: 20px 0 40px 20px;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .card-overlay-text::after {
+            display: block;
+            content: '';
+            background: linear-gradient(
+                to right, 
+                var(--c-core-highlight), 
+                var(--c-core-highlight) 66%, 
+                transparent 66%,
+                transparent 69%,
+                var(--c-core-highlight) 69%, 
+                var(--c-core-highlight) 77%, 
+                transparent 77%,
+                transparent 80%,
+                var(--c-core-highlight) 80%, 
+                var(--c-core-highlight) 85%, 
+                transparent 85%,
+                transparent 88%,
+                var(--c-core-highlight) 88%, 
+                var(--c-core-highlight) 91%, 
+                transparent 91%,
+                transparent 94%,
+                var(--c-core-highlight) 94%, 
+                var(--c-core-highlight) 96%,
+                transparent 96%,
+                transparent 99%,
+                var(--c-core-highlight) 99%
+            );
+            height: 0.5em;
+            width: 110%;
+            position: relative;
+            transform: translate(-.2em, -.55em) skewX(-60deg);
+            z-index: -1;
+        }
+
+        .card-overlay-text-sub {
+            font-family: var(--font-roboto-flex), monospace;
+            color: var(--c-heading-text);
+            font-variation-settings: 'wdth' 150, 'opsz' 50;
+            font-size: 3em;
+            line-height: 1.5;
+            position: absolute;
+            bottom: 50px;
+            right: 80px;
+            text-align: right;
+        }
+        .card-overlay-text-sub::before {
+            display: inline-block;
+            content: '';
+            background: var(--c-core-highlight);
+            height: 0.5em;
+            width: 4.5em;
+            position: absolute;
+            transform: translate(-.1em, .8em) skewX(-60deg);
+            z-index: -1;
+        }

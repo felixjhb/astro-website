@@ -1,0 +1,87 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    works : CollectionEntry<'works'>[],
+    posts : CollectionEntry<'blog'>[]
+}
+
+import { getCollection } from "astro:content";
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BlogPostSummaryCardGrid from '@components/BlogPostSummaryCardGrid.astro'
+import WorkCardList from "@components/WorkCardList.astro";
+
+export async function getStaticPaths() {
+    const allPosts = await getCollection("blog");
+    const allWorks = await getCollection("works");
+    const uniqueTags = [
+        ...new Set(allPosts.map((post) => post.data.tags).flat())
+        .union(new Set(allWorks.map((work) => work.data.tags).flat()))
+    ];
+    
+    return uniqueTags.map((tag) => {
+        const filteredPosts = allPosts.filter((post: any) => post.data.tags.includes(tag));
+        const filteredWorks = allWorks.filter((work: any) => work.data.tags.includes(tag));
+        return {
+            params: { tag },
+            props: { posts: filteredPosts, works: filteredWorks },
+        };
+    });
+}
+
+const { tag } = Astro.params;
+const { works, posts } = Astro.props;
+---
+<BaseLayout pageTitle=`#${tag}`>
+    <div id='posts' class='section'>
+        <div class='section-head'>
+            <h2>Blog Posts</h2>
+            <a href='#works' class='quick-link'><i class="fa-solid fa-angles-down" />Works</a>
+        </div>
+        {posts.length == 0 && 'No posts found with this tag.'}
+        <BlogPostSummaryCardGrid posts={posts} />
+    </div>
+
+    <div id='works' class='section'>
+        <div class='section-head'>
+            <h2>Works</h2>
+            <a href='#posts' class='quick-link'><i class="fa-solid fa-angles-up" />Blog Posts</a>
+        </div>
+        {works.length == 0 && 'No works found with this tag.'}
+        <WorkCardList works={works} />
+    </div>
+</BaseLayout>
+
+<style>
+    .section + .section {
+        margin-top: 2em;
+    }
+
+    .section-head {
+        display: flex;
+        flex-direction: row;
+        align-content: space-between;
+    }
+
+    .quick-link {
+        margin: auto 1em auto auto;
+        border-radius: .5em;
+        height: fit-content;
+        padding: .25em .5em;
+        background-color: var(--c-link-background);
+        text-decoration: none;
+        color: var(--c-link-text);
+        border: solid 1px var(--c-card-border);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .quick-link:hover, .quick-link:focus {
+        background-color: var(--c-link-hover-background);
+        color: var(--c-link-hover-text);
+    }
+
+    .quick-link svg {
+        margin-right: .5ch;
+    }
+</style>

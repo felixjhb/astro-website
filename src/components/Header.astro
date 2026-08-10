@@ -1,0 +1,75 @@
+---
+interface Props {
+    currPage : string
+}
+import MainMenu from "@components/MainMenu.astro"
+import Navigation from "@components/Navigation.astro"
+const { currPage } = Astro.props;
+---
+
+<header>
+    <nav>
+        <h2 class='title'>
+            <a href='/'>felixjhb</a>
+        </h2>
+        <Navigation currPage={currPage}/>
+        <MainMenu />
+    </nav>
+    <script>
+        import "../scripts/menu.js"
+    </script>
+</header>
+
+<style>
+
+    header {
+        background-color: var(--c-header-background);
+        margin: -1em 0em 2em;
+        min-width: 100%;
+        position: sticky;
+        top: 0;
+        overflow: hidden;
+        z-index: 10;
+        border: solid 1px var(--c-card-border);
+        filter: drop-shadow(0 1px 2px var(--c-box-shadow));
+    }
+
+    nav {
+        display: flex;
+        flex-direction: row;
+        max-width: min(110ch, 100%);
+        margin: 0 auto;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+    .title {
+        margin: auto auto auto 1em;
+        color: var(--c-heading-text);
+    }
+    .title::before {
+        display: inline-block;
+        content: '';
+        background: var(--c-core-highlight);
+        height: 0.5em;
+        width: 4.5em;
+        position: absolute;
+        transform: translate(-.1em, .8em) skewX(-60deg);
+        z-index: -1;
+    }
+
+    @media screen and (max-width: 900px) {
+        header {
+            filter: drop-shadow(0 1px 2px var(--c-box-shadow));
+            padding: .7em 0;
+        }
+
+        .title {
+            margin: auto 1em 0px 1em;
+            padding: 0px
+        }
+    }
+
+</style>
