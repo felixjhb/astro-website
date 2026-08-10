@@ -11,11 +11,12 @@ import BaseLayout from "@layouts/BaseLayout.astro"
 import TagsList from "@components/TagsList.astro";
 
 const { work } = Astro.props;
+
+import '@styles/markdown.css';
 ---
 
 <BaseLayout pageTitle=`${work.data.title} // Errata` openGraph={{description : 'Errata for ' + work.data.title, type : 'article'}}>
     <Fragment slot='head'>
-        <link rel='stylesheet' href='/src/styles/markdown.css' />
         <link
             rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.css"

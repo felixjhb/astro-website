@@ -1,6 +1,6 @@
 ---
 title: 'The Law of the Unconscious Statistician'
-pubDate: 2026-07-13
+pubDate: 2026-08-10
 description: 'As a teenager, I played around with numbers and code when I should have been studying. This led me to questions that I only had the tools to answer many years later.'
 author: ['Felix Bradley']
 image:
@@ -9,7 +9,8 @@ image:
     caption: "'Gershon's Equation' by American cartoonist Sidney Harris."
 tags: ['math', 'for fun', 'statistics']
 ---
-<script defer type='module' src='/src/scripts/blog/law-unconscious-statistician-graphs.js'></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script defer type='module' src='/scripts/blog/law-unconscious-statistician-graphs.js'></script>
 When I was a teenager, I spent a good chunk of my free time (and in-class) playing around with numbers and ideas. I grew up with a love of puzzles and was extraordinarily lucky to have maths teachers who would nurture that interest. Similarly, my father was (at the time) a programmer, extremely computer-literate, and taught me how to use computers and introduced me to programming at a young age. These combined into a kid who frequently got told off for trying to figure out how to solve problems the clever way, rather than the way we had been taught. It also meant that kid frequently distracted themselves during lessons by playing around with simple programs and toying with numbers, rather than focusing on the task at hand.
 
 Random number generation was one such idea that occupied my brain for a long period of time. In the middle of a class one day, a younger me was busy not doing what they were told and noticed something unusual.

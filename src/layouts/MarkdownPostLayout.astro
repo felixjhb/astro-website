@@ -21,11 +21,12 @@ if (!images[post.data.image.url]) {
 } else {
     articleImage = images[post.data.image.url](); 
 }
+
+import '@styles/markdown.css';
 ---
 
 <BaseLayout pageTitle={post.data.title} openGraph={{description : post.data.description, type : 'article'}}>
     <Fragment slot='head'>
-        <link rel='stylesheet' href='/src/styles/markdown.css' />
         <link
             rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.css"
