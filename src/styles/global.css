@@ -93,9 +93,6 @@ footer {
     text-align: center;
     justify-content: center;
     justify-items: center;
-    & .nav-link + .nav-link {
-        border-top: 1px solid var(--c-box-shadow);
-    }
 }
 
 .nav-links a {
@@ -147,6 +144,9 @@ footer {
         border-radius: 1em;
         text-align: right;
         padding: 1em;
+        & .nav-link + .nav-link {
+            border-top: 1px solid var(--c-box-shadow);
+        }
     }
 
     #main-menu {
