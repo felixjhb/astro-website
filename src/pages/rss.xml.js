@@ -16,6 +16,6 @@ export async function GET(context) {
       description: post.data.description,
       link: `/posts/${post.id}/`,
     })),
-    customData: `<language>en-uk</language>`,
+    customData: `<language>en-gb</language>`,
   });
 }
