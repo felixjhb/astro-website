@@ -6,7 +6,6 @@ import BlogPostSummaryCard from '@components/BlogPostSummaryCard.astro';
 import WorkCardList from '@components/WorkCardList.astro';
 
 import { getCollection } from "astro:content";
-import { HolographicCard } from "@components/react/HolographicCard";
 
 const allPosts = await getCollection("blog");
 allPosts.sort((a : CollectionEntry<'blog'>, b : CollectionEntry<'blog'>) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
