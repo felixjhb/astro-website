@@ -30,7 +30,8 @@ const { currPage } = Astro.props;
         top: 0;
         overflow: hidden;
         z-index: 10;
-        border: solid 1px var(--c-card-border);
+        border: solid 1px var(--c-header-border);
+        border-top: 0;
         filter: drop-shadow(0 1px 2px var(--c-box-shadow));
     }
 
@@ -48,6 +49,8 @@ const { currPage } = Astro.props;
     .title {
         margin: auto auto auto 1em;
         color: var(--c-heading-text);
+        text-shadow:
+            2px 2px 0 var(--c-header-background);
     }
     .title::before {
         display: inline-block;

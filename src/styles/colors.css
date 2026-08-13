@@ -1,23 +1,55 @@
 /* TODO: Choose a color scheme. */
 /* TODO: Expand color palatte for bonus color choices. */
+
 :root {
-    --c-core: #d2603e;
-    --c-core-highlight: #80CCAA;
-    --c-box-shadow: rgba(0,0,0,.15);
-    --c-background: #f1ebe0;
-    --c-card-background: #f5f2ed; /* prev #faf9f4; */
-    --c-card-border: #efefef;
+    --c-core: #D2603E;
+    --c-text: #EBDBB2;
+    --c-core-highlight: #D2603E;
+    --c-box-shadow: #17131188;
+    --c-background: #282828;
+    --c-card-background: #2A2422;
+    --c-card-border: #4E4641;
     --c-card-hover-border: var(--c-core);
-    --c-header-background: #fdfdf8;
-    --c-footer-background: #fdfdf8;
-    --c-link-background: #f9f6f0;
-    --c-link-hover-background: rgba(247, 241, 229, 0.64);
-    --c-link-text: #545454;
-    --c-link-hover-text: #1d1d1d;
-    --c-heading-text: #032f13;
-    --c-subheading-text: #01200d;
-    --c-text-faded: rgba(0,0,0,.5);
+    --c-header-background: #171311;
+    --c-header-border: #2A2422;
+    --c-footer-background: #171311;
+    --c-footer-border: #2A2422;
+    --c-link-background: #2A2422;
+    --c-link-hover-background: #353535;
+    --c-link-text: #d8bea3;
+    --c-link-hover-text: #FCBA81;
+    --c-heading-text: #EBDBB2;
+    --c-subheading-text: #FCBA81;
+    --c-subsubheading-text: #FCBA81;
+    --c-text-faded: #A09384;
+    --c-break-line: #73665B;
     --c-code-background: #242e28;
     --c-code-head-background: #1c1c1c;
     --c-code-text: #80CCAA;
 }
+/* Purple
+:root {
+    --c-core: #ABF8F7;
+    --c-text: #CBE3E7;
+    --c-core-highlight: #7E9CD8;
+    --c-box-shadow: #957FB888;
+    --c-background: #1E1C31;
+    --c-card-background: #1F1F28;
+    --c-card-border: #957FB8;
+    --c-card-hover-border: var(--c-core);
+    --c-header-background: #1F1F28;
+    --c-header-border: #1F1F28;
+    --c-footer-background: #1F1F28;
+    --c-footer-border: #1F1F28;
+    --c-link-background: #1F1F28;
+    --c-link-hover-background: #28282888;
+    --c-link-text: #9CABCA;
+    --c-link-hover-text: #7E9CD8;
+    --c-heading-text: #CBE3E7;
+    --c-subheading-text: #CBE3E7;
+    --c-text-faded: #EBDBB288;
+    --c-code-background: #EBDBB2;
+    --c-code-head-background: #1c1c1c;
+    --c-code-text: #80CCAA;
+}
+*/

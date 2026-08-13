@@ -44,11 +44,11 @@ if (!images[frontmatter.image.url]) {
 
 <style>
     a {
-        color:black;
+        color:var(--c-text);
         text-decoration: none;
     }
     h4 {
-        color: var(--c-heading-text);
+        color: var(--c-subsubheading-text);
     }
     :where([data-astro-image]) {
         object-fit: var(--fit);
@@ -107,7 +107,8 @@ if (!images[frontmatter.image.url]) {
                 display: flex;
                 flex-direction: row;
                 min-width: max-content;
-                border-top: 1px solid var(--c-box-shadow);
+                border-top: 1px solid var(--c-break-line);
+                padding-top: .5em;
                 justify-content: space-between;
                 & .card-pubdate {
                     font-size: .7em;
